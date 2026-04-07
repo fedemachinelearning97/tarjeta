@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XV Maitena</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+    /* BASE */
+    body {
+        margin: 0;
+        font-family: 'Playfair Display', serif;
+        background: #fffcf7; /* Un blanco roto más elegante */
+        overflow-x: hidden;
+        color: #444;
+    }
+
+    /* INTRO */
+    #intro {
+        position: fixed;
+        width: 100%;
+        height: 100%;
+        background: white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        z-index: 9999;
+        transition: 1.2s ease-in-out;
+    }
+
+    #intro.hide {
+        opacity: 0;
+        visibility: hidden;
+        transform: scale(1.1);
+    }
+
+    #intro h1 {
+        font-family: 'Great Vibes', cursive;
+        font-size: 70px;
+        color: #d4af37;
+        margin-bottom: 20px;
+    }
+
+    #intro button {
+        padding: 15px 30px;
+        border: 1px solid #d4af37;
+        background: transparent;
+        color: #d4af37;
+        border-radius: 30px;
+        cursor: pointer;
+        font-size: 16px;
+        transition: 0.3s;
+    }
+
+    #intro button:hover {
+        background: #d4af37;
+        color: white;
+    }
+
+    /* CONTENEDOR DE IMAGEN (CORRIGE EL ESTIRADO) */
+    .header-container {
+        width: 100%;
+        max-width: 600px;
+        margin: 0 auto;
+        line-height: 0;
+    }
+
+    .header-container img {
+        width: 100%;
+        height: auto; /* Mantiene la proporción original */
+        display: block;
+    }
+
+    /* CONTENIDO */
+    section {
+        max-width: 500px;
+        margin: auto;
+        padding: 80px 25px;
+        text-align: center;
+    }
+
+    .text {
+        letter-spacing: 2px;
+        margin: 15px 0;
+        font-size: 18px;
+        line-height: 1.6;
+    }
+
+    .small {
+        font-size: 12px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: #888;
+    }
+
+    .highlight {
+        font-size: 26px;
+        color: #d4af37;
+        font-weight: bold;
+        margin: 10px 0;
+    }
+
+    /* BOTONES */
+    .btn {
+        display: inline-block;
+        margin-top: 15px;
+        padding: 12px 25px;
+        border: 1px solid #d4af37;
+        color: #d4af37;
+        text-decoration: none;
+        border-radius: 25px;
+        transition: 0.3s;
+    }
+
+    .btn:hover {
+        background: #d4af37;
+        color: white;
+    }
+
+    /* ANIMACIÓN SCROLL */
+    .fade {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: opacity 1.5s ease-out, transform 1.5s ease-out;
+    }
+
+    .fade.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    #countdown {
+        font-size: 26px;
+        font-weight: bold;
+        color: #d4af37;
+        margin: 15px 0;
+    }
+</style>
+</head>
+
+<body>
+
+<div id="intro">
+    <h1>Maitena</h1>
+    <button onclick="start()">Abrir invitación</button>
+</div>
+
+<div class="header-container">
+    <img src="encabezado.jpeg" alt="Invitación Maitena">
+</div>
+
+<audio id="musica" loop>
+    <source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<section class="fade">
+    <div class="text">
+        Lo mejor para mí<br>
+        es compartir esta noche<br>
+        con vos...
+    </div>
+</section>
+
+<section class="fade">
+    <div class="small">Faltan:</div>
+    <div id="countdown"></div>
+    <div class="highlight">Sábado 9 de Mayo</div>
+    <div class="text">21:00 HS</div>
+</section>
+
+<section class="fade">
+    <div class="small">Lugar</div>
+    <div class="highlight">SALÓN LE PARC</div>
+    <div class="text">
+        Mendoza Sur 2043<br>
+        San Juan
+    </div>
+    <a href="https://maps.google.com/?q=Mendoza+Sur+2043+San+Juan" target="_blank" class="btn">
+        Ver ubicación
+    </a>
+</section>
+
+<section class="fade">
+    <div class="small">Dress Code</div>
+    <div class="text"><b>Estrictamente formal</b></div>
+    <div class="small">Evitar verdes, azules y blanco</div>
+</section>
+
+<section class="fade">
+    <div class="small">Alias regalo</div>
+    <div class="text"><b>MAITE.0905</b></div>
+</section>
+
+<section class="fade">
+    <div class="small">Confirmar asistencia hasta el 01/05</div>
+    <a href="TU_LINK_DE_GOOGLE_FORMS" target="_blank" class="btn">
+        Confirmar asistencia
+    </a>
+</section>
+
+<script>
+/* INICIO + MÚSICA + ANIMACIONES */
+function start(){
+    // 1. Ocultar intro
+    document.getElementById("intro").classList.add("hide");
+    
+    // 2. Reproducir música
+    const audio = document.getElementById("musica");
+    audio.play().catch(e => console.log("Error al reproducir audio:", e));
+
+    // 3. Activar el observador de animaciones
+    const faders = document.querySelectorAll('.fade');
+    const appearOptions = {
+        threshold: 0.15,
+        rootMargin: "0px 0px -50px 0px"
+    };
+
+    const observer = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, appearOptions);
+
+    faders.forEach(el => observer.observe(el));
+    
+    // Forzar scroll mínimo para despertar animaciones iniciales
+    window.scrollTo(0, 1);
+}
+
+/* CUENTA REGRESIVA */
+const eventDate = new Date("May 9, 2026 21:00:00").getTime();
+
+setInterval(() => {
+    let now = new Date().getTime();
+    let d = eventDate - now;
+
+    if (d < 0) {
+        document.getElementById("countdown").innerHTML = "¡Es hoy!";
+        return;
+    }
+
+    let days = Math.floor(d / (1000 * 60 * 60 * 24));
+    let hours = Math.floor((d % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    let mins = Math.floor((d % (1000 * 60 * 60)) / (1000 * 60));
+    let secs = Math.floor((d % (1000 * 60)) / 1000);
+
+    document.getElementById("countdown").innerHTML = days + "d " + hours + "h " + mins + "m " + secs + "s";
+}, 1000);
+</script>
+
+</body>
+</html>
